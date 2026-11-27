@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110d19">
+  <meta name="description" content="A living fantasy RPG headquarters for your AI agent team.">
+  <title>AI Adventurer Guild — Command Center</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">✦</div>
+        <div><strong>AI ADVENTURER GUILD</strong><small>Fantasy AI Agent Command Center</small></div>
+      </div>
+      <div class="top-stats">
+        <span>MEMBERS <b id="agentCount">0</b></span>
+        <span>QUESTS <b id="questCount">0</b></span>
+        <span id="clock">Loading…</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="world-frame" aria-label="Guild headquarters world">
+        <div class="world" id="world">
+          <div class="map-title">🏰 GUILD HEADQUARTERS</div>
+
+          <div class="room main-hall"><span>MAIN HALL</span>
+            <div class="quest-board">⚔ QUEST BOARD<span id="questBoardText">No active quest</span></div>
+            <div class="guild-table"><div class="table-label">GUILD CRYSTAL</div><div class="table-top"></div>
+              <i class="chair c1"></i><i class="chair c2"></i><i class="chair c3"></i><i class="chair c4"></i>
+            </div>
+          </div>
+          <div class="room research-room"><span>RESEARCH LAB</span></div>
+          <div class="room library-room"><span>LIBRARY</span></div>
+          <div class="room creative-room"><span>CREATIVE STUDIO</span></div>
+          <div class="room coding-room"><span>ENGINEERING WING</span></div>
+          <div class="room pantry-room"><span>PANTRY</span></div>
+          <div class="room meeting-room"><span>COUNCIL ROOM</span></div>
+
+          <div class="workstation ws-researcher"><span>Research</span></div>
+          <div class="workstation ws-image"><span>Image Studio</span></div>
+          <div class="workstation ws-video"><span>Video Studio</span></div>
+          <div class="workstation ws-social"><span>Social Desk</span></div>
+          <div class="workstation ws-coder"><span>Arcane Code</span></div>
+          <div class="workstation ws-writer"><span>Scribe Desk</span></div>
+          <div class="workstation ws-planner"><span>Planning</span></div>
+          <div class="workstation ws-analyst"><span>Analysis</span></div>
+          <div class="workstation ws-automation"><span>Workshop</span></div>
+          <div class="workstation ws-support"><span>Support</span></div>
+          <div class="pantry-counter">☕ POTIONS & TEA</div>
+          <div class="pantry-table">🍞</div><div class="pantry-table pt2">🍵</div>
+          <div class="meeting-table">GUILD MEETING
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div id="agentsLayer" aria-label="Guild members"></div>
+          <div id="effectsLayer" aria-hidden="true"></div>
+          <div id="speechLayer" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <aside class="command-center" aria-label="Guild command center">
+        <div class="panel-heading">
+          <div><small>GUILD MASTER CONSOLE</small><h1 id="selectedName">MaRiKit</h1></div>
+          <span class="status online" id="selectedStatus">ONLINE</span>
+        </div>
+        <nav class="tabs" aria-label="Command center sections">
+          <button class="tab active" data-tab="agents" type="button">AGENTS</button>
+          <button class="tab" data-tab="tasks" type="button">QUESTS</button>
+          <button class="tab" data-tab="activity" type="button">ACTIVITY</button>
+        </nav>
+        <section class="tab-panel active" id="agentsTab">
+          <div class="agent-card" id="agentCard"></div>
+          <div class="action-grid">
+            <button id="assignBtn" type="button">＋ Assign Quest</button>
+            <button id="talkBtn" type="button">💬 Talk</button>
+            <button id="breakBtn" type="button">☕ Take Break</button>
+            <button id="meetingBtn" type="button">⚑ Call Meeting</button>
+          </div>
+        </section>
+        <section class="tab-panel" id="tasksTab">
+          <h2>Quest Board</h2>
+          <p style="color:#aa9eb8;font-size:11px">Give your guild a task. The prototype routes it to a suggested agent.</p>
+          <div class="quest-create">
+            <input id="questInput" type="text" maxlength="180" placeholder="Describe a quest…" aria-label="New quest">
+            <button id="createQuestBtn" type="button">Add</button>
+          </div>
+          <div id="questList"></div>
+        </section>
+        <section class="tab-panel" id="activityTab">
+          <h2>Guild Activity</h2>
+          <div class="activity-log" id="activityLog" aria-live="polite"></div>
+        </section>
+        <div class="command-box">
+          <div class="command-label">ISSUE A GUILD COMMAND</div>
+          <div class="command-row">
+            <input id="commandInput" type="text" maxlength="180" placeholder="What should the guild do?" aria-label="Guild command">
+            <button id="commandBtn" type="button" aria-label="Send command">➤</button>
+          </div>
+          <small>Prototype only — commands create local demo quests, not real AI jobs.</small>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>✨ A living workspace for your AI adventurer party</span>
+      <span>Prototype v0.1 · Local simulation</span>
+    </footer>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/agents.js"></script>
+  <script src="js/quests.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

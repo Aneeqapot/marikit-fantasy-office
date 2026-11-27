@@ -13,6 +13,7 @@
 import { Texture } from 'pixi.js';
 import { recipeKey } from '@shared/avatars';
 import { paintPortrait, resolveRecipe, sceneFrameBufs, costumeOf, SCENE_W, SCENE_H } from './portraitArt';
+import marikitPriestUrl from '@/assets/characters/marikit-priest.svg?url';
 
 import {
   OFFICE_CAST,
@@ -47,13 +48,55 @@ function bufToTexture(buf: Uint8ClampedArray): Texture {
 }
 
 /**
+ * Load the original Marikit artwork into the floor's 18×32 frame size. The
+ * original vector stays crisp at large portrait sizes; nearest-neighbour
+ * scaling makes its red hair, ivory face, red robe and gold details identifiable
+ * at floor scale. The floor animation reuses this portrait across its poses.
+ */
+let marikitFramePromise: Promise<Texture[][]> | undefined;
+function marikitFloorFrames(): Promise<Texture[][]> {
+  if (!marikitFramePromise) {
+    marikitFramePromise = new Promise<Texture[][]>((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = SCENE_W;
+          canvas.height = SCENE_H;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) throw new Error('Could not create Marikit sprite canvas');
+          ctx.imageSmoothingEnabled = false;
+          ctx.clearRect(0, 0, SCENE_W, SCENE_H);
+          ctx.drawImage(image, 0, 0, SCENE_W, SCENE_H);
+          const texture = Texture.from(canvas);
+          texture.source.scaleMode = 'nearest';
+          // CharacterSprite expects rows [front, back, side] and seven columns.
+          // Reuse the same tiny full-body illustration in each pose until we
+          // create a dedicated animated fantasy sprite sheet.
+          const pose = Array.from({ length: 7 }, () => texture);
+          resolve([pose, [...pose], [...pose]]);
+        } catch (error) {
+          reject(error);
+        }
+      };
+      image.onerror = () => reject(new Error('Could not load Marikit floor artwork'));
+      image.src = marikitPriestUrl;
+    }).catch((error) => {
+      // Permit a later floor rebuild to retry after an asset/chunk load failure.
+      marikitFramePromise = undefined;
+      throw error;
+    });
+  }
+  return marikitFramePromise;
+}
+
+/**
  * Frame grid CharacterSprite expects: 3 rows (down, up, right) × 7 frames
- * [walk1, walk2, walk3, type1, type2, read1, read2]. We provide a front view
- * (down — and reused for the side row, so left/right walkers still show a face)
- * and a back view (up — agents seated facing their desk show their back). The
- * three walk frames are stand / step-left / step-right.
+ * [walk1, walk2, walk3, type1, type2, read1, read2]. Built-in cast uses its
+ * procedural recipes; Marikit uses the original fantasy priest illustration.
  */
 export async function getCastFrames(name: OfficeCharacterName): Promise<Texture[][]> {
+  if (name === 'michael') return marikitFloorFrames();
   // The costume is part of the key: turning the season off or on hands out
   // fresh textures instead of the ones drawn for the other look.
   const recipe = resolveRecipe(name);

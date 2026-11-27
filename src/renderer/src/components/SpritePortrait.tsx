@@ -1,5 +1,6 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import type { OfficeCharacterName } from '@/scene/office/castRoster';
+import marikitPriestUrl from '@/assets/characters/marikit-priest.svg';
 /* Size only. The PAINTER is loaded dynamically below, so portraitArt (hundreds
    of lines of procedural sprite drawing) is fetched only when a portrait is
    drawn. See castRoster.ts for why these two constants live there. */
@@ -37,8 +38,8 @@ export interface SpritePortraitProps {
   background?: string;
 }
 
-/** An agent's identity tile: the static standing portrait, composed
- *  procedurally in portraitArt. */
+/** An agent identity portrait. Marikit uses the original scalable fantasy art;
+ *  the rest of the cast continues through the procedural pixel portrait painter. */
 export function SpritePortrait({
   character,
   scale = 2,
@@ -51,11 +52,10 @@ export function SpritePortrait({
   const subNative = size !== undefined && size < FRAME_H;
   const paintScale = size === undefined ? scale : subNative ? SUB_NATIVE_SCALE : snapPortraitScale(size);
   // A `custom:<id>` character repaints when that avatar is edited or removed.
-  // Built-ins never change, so for them this is one extra dependency that
-  // never fires.
   const avatarsAt = useSyncExternalStore(subscribeAvatars, avatarsVersion);
 
   useEffect(() => {
+    if (character === 'michael') return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -73,15 +73,18 @@ export function SpritePortrait({
     return () => { cancelled = true; };
   }, [character, paintScale, background, avatarsAt, season]);
 
-  // A fractional scale can land on a fractional pixel count; the canvas
-  // attributes are integers either way, so round once and use the same number
-  // for the backing store and the CSS box (a mismatch is what makes pixel art
-  // blurry).
+  if (character === 'michael') {
+    const height = size ?? FRAME_H * scale;
+    const width = Math.round(height * (320 / 480));
+    return <img
+      src={marikitPriestUrl}
+      alt="Marikit, fantasy priest"
+      style={{ width, height, objectFit: 'contain', background, flexShrink: size !== undefined ? 0 : undefined }}
+    />;
+  }
+
   const w = Math.round(FRAME_W * paintScale);
   const h = Math.round(FRAME_H * paintScale);
-  // The CSS box equals the backing store, except below one native frame: the
-  // whole-multiple backing store shrinks smoothly into the box the caller
-  // asked for, which reads clearer at that size than dropped pixel rows.
   const cssW = subNative ? Math.round(size * (FRAME_W / FRAME_H)) : w;
   const cssH = subNative ? size : h;
 

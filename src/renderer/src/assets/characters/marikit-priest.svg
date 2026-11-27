@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 480" role="img" aria-labelledby="title description">
+  <title id="title">Marikit, the fantasy guild priest</title>
+  <desc id="description">An original, full-body chibi priest with an oversized friendly face, braided red hair, a gold circlet, a deep red robe with gold trim, and a glowing spellbook.</desc>
+  <defs>
+    <linearGradient id="robe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b52d3a"/><stop offset="1" stop-color="#741d32"/></linearGradient>
+    <linearGradient id="book" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff5c8"/><stop offset="1" stop-color="#f2bd55"/></linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0715d"/><stop offset="1" stop-color="#a92737"/></linearGradient>
+  </defs>
+  <!-- soft ground shadow -->
+  <ellipse cx="160" cy="456" rx="77" ry="13" fill="#513746" opacity=".15"/>
+  <!-- legs and little boots -->
+  <path d="M125 382v48q-3 13-16 17-11 4-9 13h63q8-7 1-17l-5-61zm75 0v48q3 13 16 17 11 4 9 13h-63q-8-7-1-17l5-61z" fill="#f2dfc8" stroke="#513746" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M101 447q19 1 36-10l20 9q8 5 7 15h-61q-9-5-2-14zm118 0q-19 1-36-10l-20 9q-8 5-7 15h61q9-5 2-14z" fill="#7b2936" stroke="#513746" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M110 452h37m26 0h37" stroke="#d8a84e" stroke-width="5" stroke-linecap="round"/>
+  <!-- long red braid behind shoulder -->
+  <path d="M217 147q36 24 31 68l-13 30 18 18-21 17 18 17-23 19 13 24q-15 17-31 2l-7-27 18-18-17-17 20-18-17-17 17-25q3-28-15-45z" fill="url(#hair)" stroke="#513746" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M226 171q20 16 14 42m-9 31 15 18-18 15 17 17-19 16m-3 15 10 16" fill="none" stroke="#ff9a79" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+  <!-- robe silhouette -->
+  <path d="M115 235q-26 14-34 51l-17 96q-3 18 13 23 44 14 83 11 42 3 84-11 16-5 13-23l-17-96q-8-37-34-51l-25-13h-42z" fill="url(#robe)" stroke="#513746" stroke-width="7" stroke-linejoin="round"/>
+  <!-- cream sleeves -->
+  <path d="M104 258q-20 10-25 34l-14 70q-3 15 12 20l22 4 22-62 13-45zm112 0q20 10 25 34l14 70q3 15-12 20l-22 4-22-62-13-45z" fill="#f8edda" stroke="#513746" stroke-width="6" stroke-linejoin="round"/>
+  <path d="m75 365 25 7m145-7-25 7" stroke="#d8a84e" stroke-width="7" stroke-linecap="round"/>
+  <!-- stole and ornate gold borders -->
+  <path d="M132 226q7 25 28 39 21-14 28-39l15 9-17 80-26 22-26-22-17-80z" fill="#f1c96b" stroke="#513746" stroke-width="5" stroke-linejoin="round"/>
+  <path d="m136 238 17 22-9 79m40-101-17 22 9 79" fill="none" stroke="#fff0b0" stroke-width="5" stroke-linecap="round"/>
+  <path d="M78 374q82 25 164 0l8 28q-90 29-180 0z" fill="#8f2435" stroke="#513746" stroke-width="5"/>
+  <path d="M82 381q78 23 156 0" fill="none" stroke="#e9bd5c" stroke-width="5"/>
+  <path d="M160 384l8 9-8 10-8-10z" fill="#ffe6a0" stroke="#513746" stroke-width="3"/>
+  <!-- neck -->
+  <path d="M139 203h42v43q-21 22-42 0z" fill="#f5d6bd" stroke="#513746" stroke-width="5"/>
+  <!-- oversized chibi head -->
+  <path d="M92 133q0-79 68-82 68 3 68 82v29q-4 66-68 75-64-9-68-75z" fill="#f7dfca" stroke="#513746" stroke-width="7"/>
+  <!-- hair cap, fringe, and side locks -->
+  <path d="M91 139q-15-80 46-100 49-18 82 22 21 25 12 77l-17-15-7-37q-13 16-28 17-24 2-39-15-12 29-49 37z" fill="url(#hair)" stroke="#513746" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M95 143q-4 32 7 52l14-4 4-51zm119-2q8 29-3 51l-14-2-3-50z" fill="#c53e43" stroke="#513746" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M111 73q24-28 54-26m-42 15q13 28 43 23m13-27q23 2 36 22" fill="none" stroke="#ffad85" stroke-width="6" stroke-linecap="round"/>
+  <!-- simple gold priest circlet -->
+  <path d="M104 112q56-30 112 0" fill="none" stroke="#e7b94f" stroke-width="9" stroke-linecap="round"/>
+  <path d="m160 77 7 12 14 2-10 10 2 14-13-7-13 7 2-14-10-10 14-2z" fill="#ffe69a" stroke="#8a5a35" stroke-width="3" stroke-linejoin="round"/>
+  <!-- friendly large eyes and expression -->
+  <ellipse cx="133" cy="151" rx="12" ry="17" fill="#fffaf2"/><ellipse cx="188" cy="151" rx="12" ry="17" fill="#fffaf2"/>
+  <ellipse cx="137" cy="155" rx="6" ry="10" fill="#513746"/><ellipse cx="184" cy="155" rx="6" ry="10" fill="#513746"/>
+  <circle cx="139" cy="151" r="3" fill="#fff"/><circle cx="186" cy="151" r="3" fill="#fff"/>
+  <path d="M126 130q9-7 19 0m35 0q10-7 19 0" fill="none" stroke="#744a48" stroke-width="4" stroke-linecap="round"/>
+  <path d="M155 174q5 5 10 0" fill="none" stroke="#d28a75" stroke-width="4" stroke-linecap="round"/>
+  <path d="M148 188q12 12 24 0" fill="none" stroke="#a94350" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="116" cy="178" rx="10" ry="5" fill="#e99b91" opacity=".55"/><ellipse cx="204" cy="178" rx="10" ry="5" fill="#e99b91" opacity=".55"/>
+  <!-- spellbook held in front -->
+  <path d="M191 298q25-13 51 1v72q-26-13-51 1z" fill="url(#book)" stroke="#513746" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M191 298q-25-13-51 1v72q26-13 51 1z" fill="#fff5d8" stroke="#513746" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M191 301v69m-39-57q17-7 29 0m-29 12q17-7 29 0m-29 12q17-7 29 0m51-24q-17-7-29 0m29 12q-17-7-29 0m29 12q-17-7-29 0" fill="none" stroke="#c6964d" stroke-width="3" stroke-linecap="round"/>
+  <path d="m191 319 5 9 10 1-7 7 2 10-10-5-9 5 2-10-7-7 10-1z" fill="#c23c45" stroke="#8a5a35" stroke-width="2"/>
+  <!-- hands around the book -->
+  <circle cx="144" cy="355" r="13" fill="#f5d6bd" stroke="#513746" stroke-width="5"/>
+  <circle cx="238" cy="355" r="13" fill="#f5d6bd" stroke="#513746" stroke-width="5"/>
+  <path d="M167 411h-14m14 9h-12m27-9h14m-14 9h12" stroke="#ffdf82" stroke-width="4" stroke-linecap="round"/>
+</svg>
